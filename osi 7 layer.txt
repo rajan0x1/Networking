@@ -1,0 +1,217 @@
+OSI MODEL --> open system interconnection
+
+
+
+reference model.(how the data move)
+layered approach model -- diff layers are being made to understand the flow of data
+developed by iso in 1984 (International Organization for Standardization)
+7 layers
+
+
+7-application  aaj 
+6-presentation phir 
+5-session      se
+4-transport    test
+3-n/w          nhi
+2-data-link   dena 
+1-physical    pedhega
+
+7 - Application layer --> used to communicate to diff diff devices.
+                          provides an interface b/w app & network.
+                          diff services are used on port
+                          it provides services and interfaces directly to end-user applications — 
+                          like web browsers, email clients, and file tr ansfer programs
+port = 2^16 = 65535
+standard/well define = 1023
+
+web service -     HTTP-80, HTTPs-443
+time service -    NTP-123(Network Time Protocol)
+FILE SERVICES -   FTP-20-SERVER SIDE
+                       -21-command 
+                  TFTP-69(Trivial File Transfer Protocol)(direct file transfer with out connection)
+REMOTE SERVICES - TELNET-23
+                  SSH-22( secure shell)
+MAIL SERVICES -   SMTP-25/26 (simple mail transfer protocol)
+                  POP3-110/109 (post office protocol)
+
+#Application layer Attack
+Examples of exploits include SQL injections, cross-site scripting, and parameter tampering. 
+These OSI Layer attacks can result in data theft, identity fraud, or system damage.
+DoS (denial of service) or DDoS (distributed denial of service) attacks 
+
+Eco  --  round trip time -- 7                       --  tcp/udp
+ftp  --                  -- 20(data) /21(commands)  -- tcp 
+SSH  --                  -- 22   
+dns  --                  -- 53                      -- udp
+dhcp ---                 -- 67/68                   -- upd
+tftp ---                 -- 69                      -- upd
+ NTP  --                 -- 123                     -- udp
+https --                ---  443                    -- tcp
+RIp --                   -- 520                     -- udp
+http                     --  80 
+===============================================================================
+
+6 - PRESENTATION LAYER ---> DATA IS PRESENTED IN A STANDARD FORMAT- METHODS  
+1)data is encrypted & decrypted at this layer.( to maintain security)
+2)compression
+3)formate - jpeg, text,jpeg 
+4)code conversion
+
+#Presentation Layer Attack
+The most common security attack on this OSI layer is phishing.
+Examples of phishing include fake websites, email messages, or
+pop-ups that appear to be from a legitimate source.
+
+code conversion(text formate in computer)
+3)EBCDIC - extended binary code decimal interchange code(
+4)ASCII - American standard code for information interchange(bits and byts)
+ASCII, EBCDIC is used to encode letters, numbers, and symbols into binary values so they can be stored or transmitted by computers
+==================================================================================
+
+5 - SESSION(time period)(cookies)(session id) LAYER ----> sessions are created, 
+maintained, and terminated with help of the session id.
+1)create a session
+2)Authentication(username,password): after it create a session and provide permission, authorization
+3)session restoration(check point). open close tab. depand company by company(bank payment), webseminar
+4)flow control and syncronization
+
+operating sys : do not provide session layer configuration.
+                add password
+responsibiliy of application
+
+#SESSION Attack
+Opening, maintaining, and ending sessions between end-user application processes are the responsibilities of the session layer. 
+The connections between remote and local apps are established, managed, and terminated by the session layer.
+The most common security attack on this OSI layer is hijacking.
+Examples of hijacking include session fixation, session replay, and session sidejacking.
+======================================================================================
+
+4 - Transport layer --> Data transmission takes place at this layer.
+                        TCP-16, UDP-17 
+        
+        TCP                                                                   UDP  
+Transmission control protocol                   user datagram protocol
+it is a connection-oriented protocol            connectionless protocol
+three-way handshake                                    no handshake
+data loss is less                                         data loss is more 
+slow protocol                                   
+Inorder                                                          fast protocol
+reliable                                                        non-reliable
+
+protocols that use TCP:                                 DHCP,NTP, DNS, RIP, 
+HTTP,FTP,HTTPS,TELNET,SSH,SMTP-pop3,
+
+THREE-WAY HANDSHAKE:
+FLAGS- SYN-synchronization
+       SYN-ACK: syn and acknowledge
+       ACK- ack
+
+1)end to end delivery(port to port)Smtp 25
+2)multiplexing/demaltiplexing (diffrent application)
+3)Checksum (error control)
+4)congesion control (The additive-increase/multiplicative-decrease (AIMD) algorithm is a feedback control algorithm best known for its use in TCP congestion control.)
+5)segmentation
+
+#Transport Layer Attack
+The most common security attack on this OSI layer is reconnaissance or DoS (Denial-of-Service).
+Examples of reconnaissance or DoS attacks include port scanning, SYN flooding, TCP reset, UDP flooding, and ICMP flooding.
+===============================================================================================
+
+3 - Network layer - IP addresses used. routers and MLS(multi layer switch) work at this layer.
+protocols at this layers are ICMP, EIGRP, IGRP, OSPF, PING, rip, TRACEROUTE
+1)host to host 
+2)logical Address (net/host)
+3)fragmentation (window)
+4)congestion control
+5)packets
+  
+
+#Network Layer Attack
+The most common security attack on this OSI layer is man-in-the-middle.
+Examples of man-in-the-middle include email hijacking and Wi-Fi eavesdropping.
+=================================================================================================
+
+2 - DATA-LINK layer -It makes sure data goes from one device to another on the same network without error.
+MAC addresses. switches.
+protocols used LLDP(Link Layer Discovery Protocol), CDP(Cisco Discovery Protocol)
+VTP(VLAN Trunking Protocol ),STP(Spanning Tree Protocol), vlan()
+ETHER CHANNEL,PORT SECURITY.
+
+1)hop to hop/node to node
+2)flow control ((s/w stop and wait),(go back g/b),(select and repeat))
+3)error control = (CRC=cyclic redundancy check/)
+A cyclic redundancy check (CRC,LRC(Longitudinal	 Redundancy Check),VRC(Vertical Redundancy Check))
+is an error-detecting code commonly used in digital networks and storage devices to detect accidental changes to digital data
+5)mac address
+6)cam table ( port  - mac)
+7) Access control(aloha,cd)
+8)Frame
+
+#Data Link Layer Attack
+The most common security attack on this OSI layer is spoofing.
+some of these are ARP((Address Resolution Protocol))spoofing, DHCP spoofing, and MAC flooding.
+
+ARP helps devices find out the hardware (MAC) address of another device on the same LAN, based on its IP address.
+DHCP spoofing is a network attack where an attacker sets up a fake DHCP server on a network and responds to DHCP requests from 
+clients with malicious configurations — most commonly a fake default gateway, DNS server, or IP address. This enables the attacker to 
+perform man-in-the-middle (MITM) attacks, redirect traffic, or deny service.
+mac spoofing: an attacker sends a large number of fake MAC addresses to a network switch, attempting to overflow 
+its MAC address table (also called the CAM table).
+================================================================================================
+
+1 - PHYSICAL LAYER - It is about sending data as bits(0 and 1) over cables, wires or wireless signals.
+
+1)cables and connecter
+2)physical topology
+3)Hardware (reapeater,Hubs)
+4)transmission mode.
+5)Frequency(analog signal,digital signal)
+
+#Physical Layer Attack
+The most common security attack on this OSI layer is sniffing.
+A sniffing attack aims to steal information by monitoring network traffic using special software
+Example
+1)Wireshark
+Physical and Data-link layer
+
+
+
+
+
+TCP/IP MODEL - developed by DoD US army. reference model. layered approach model.
+4 layers
+
+OSI                 TCP/IP ORIGINAL         TCP/IP UPDATED 
+7APPLICATION        1 APPLICATION           1 APPLICATION 
+6PRESENTATION
+5SESSION
+4TRANSPORT          2 TRANSPORT             2 HOST TO HOST 
+3NETWORK            3 INTERNET/NETWORK      3 INTERNET 
+2DATA LINK          4 DATA LINK             4 NETWORK ACCESS 
+1PHYSICAL           5 PHYSICAL
+
+
+Protocol data units(pdu)
+data = Application / presentation /session
+segments = transport layer
+packets = Network layer (ip address)
+frame = Data link layer (Mac address)
+Bits = physical layer (0 1 01 )
+
+osi model sender and receiver:
+
+
+| Layer                      | Sender Side (Data Sending)                                                           | Receiver Side (Data Receiving)                                  |
+| -------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
+| **Application (Layer 7)**  | User creates and sends data using an application (browser, email, etc.)              | User receives the final message in the application              |
+| **Presentation (Layer 6)** | Data is formatted, encoded, or encrypted                                             | Data is decoded, decrypted, and converted into readable format  |
+| **Session (Layer 5)**      | Establishes and manages the communication session                                    | Maintains and terminates the session after communication        |
+| **Transport (Layer 4)**    | Breaks data into segments and ensures reliable delivery                              | Reassembles segments into the original data                     |
+| **Network (Layer 3)**      | Adds IP address and determines the best path for data                                | Checks destination IP address and forwards data to upper layers |
+| **Data Link (Layer 2)**    | Adds MAC address and creates frames for local delivery                               | Checks MAC address and removes frame information                |
+| **Physical (Layer 1)**     | Converts data into electrical/optical signals and sends it through cable or wireless | Receives signals and converts them back into bits (data)        |
+
+
+
+
+
